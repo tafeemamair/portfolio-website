@@ -4,14 +4,14 @@ export const metadata = {
   metadataBase: new URL("https://aisan-tafeem.vercel.app"),
   title: "Aisan Tafeem Amair | AI & ML Engineer · AI Agents · Automation",
   description:
-    "Aisan Tafeem Amair is an AI & ML Engineer building AI agents, automation, and intelligent systems grounded in data and practical engineering.",
+    "Aisan Tafeem Amair is an AI & ML Engineer in Hyderabad and founder of Tafeem AI Labs, building AI agents, automation, and practical data-driven products.",
   alternates: {
     canonical: "https://aisan-tafeem.vercel.app/",
   },
   openGraph: {
     title: "Aisan Tafeem Amair | AI & ML Engineer · AI Agents · Automation",
     description:
-      "Aisan Tafeem Amair is an AI & ML Engineer building AI agents, automation, and intelligent systems grounded in data and practical engineering.",
+      "Aisan Tafeem Amair is an AI & ML Engineer in Hyderabad and founder of Tafeem AI Labs, building AI agents, automation, and practical data-driven products.",
     url: "https://aisan-tafeem.vercel.app/",
     siteName: "Aisan Tafeem Amair Portfolio",
     type: "website",
@@ -28,7 +28,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Aisan Tafeem Amair | AI & ML Engineer · AI Agents · Automation",
     description:
-      "Aisan Tafeem Amair is an AI & ML Engineer building AI agents, automation, and intelligent systems grounded in data and practical engineering.",
+      "Aisan Tafeem Amair is an AI & ML Engineer in Hyderabad and founder of Tafeem AI Labs, building AI agents, automation, and practical data-driven products.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -42,9 +42,11 @@ const jsonLd = {
   "@type": "Person",
   name: "Aisan Tafeem Amair",
   jobTitle: "AI & ML Engineer",
+  image: "https://aisan-tafeem.vercel.app/portfolio/profile.webp",
+  knowsAbout: ["AI agents", "Machine learning", "Automation", "Data science", "Applied AI"],
   url: "https://aisan-tafeem.vercel.app/",
   description:
-    "Aisan Tafeem Amair is an AI & ML Engineer building AI agents, automation, and intelligent systems grounded in data and practical engineering.",
+    "Aisan Tafeem Amair is an AI & ML Engineer in Hyderabad and founder of Tafeem AI Labs, building AI agents, automation, and practical data-driven products.",
   sameAs: [
     "https://github.com/tafeemamair",
     "https://www.linkedin.com/in/aisan-tafeem-amair-721400147/",

@@ -1003,9 +1003,9 @@ function CaseStudy({ project }) {
         <div className="case-study-visual-header">
           <span style={{ font: "500 9px 'DM Mono', monospace", color: "var(--muted)", display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--accent)" }} />
-            PIPELINE_SCHEMA
+            {isVideoFactory ? "RENDERED PROJECT OUTPUT" : isEmotionDetection ? "APPLICATION SCREENSHOT" : "SYSTEM ARCHITECTURE"}
           </span>
-          <span style={{ font: "500 9px 'DM Mono', monospace", color: "var(--accent)" }}>ONLINE</span>
+          <span style={{ font: "500 9px 'DM Mono', monospace", color: "var(--accent)" }}>{isVideoFactory || isEmotionDetection ? "PROJECT EVIDENCE" : "DIAGRAM"}</span>
         </div>
         
         <div className="case-study-diagram">
@@ -1025,48 +1025,9 @@ function CaseStudy({ project }) {
               ))}
             </div>
           ) : isVideoFactory ? (
-            <div className="pipeline-flow">
-              <div className="pipeline-node">
-                <div className="pipeline-node-header">
-                  <span className="pipeline-node-role">01 // INTAKE</span>
-                  <span className="pipeline-node-badge">JSON / Assets</span>
-                </div>
-                <div className="pipeline-node-title">Structured Scripts & Media Bundles</div>
-              </div>
-
-              <div className="pipeline-arrow">↓</div>
-
-              <div className="pipeline-node primary">
-                <div className="pipeline-node-header">
-                  <span className="pipeline-node-role">02 // ORCHESTRATOR</span>
-                  <span className="pipeline-node-badge">Python Core</span>
-                </div>
-                <div className="pipeline-node-title">Asset Timeline & Audio Synthesizer</div>
-                <div className="pipeline-node-items">
-                  • Sync frame coordinates & captions<br/>
-                  • Map audio waveforms to clip durations
-                </div>
-              </div>
-
-              <div className="pipeline-arrow">↓</div>
-
-              <div className="pipeline-node">
-                <div className="pipeline-node-header">
-                  <span className="pipeline-node-role">03 // RENDER ENGINE</span>
-                  <span className="pipeline-node-badge">FFmpeg Node</span>
-                </div>
-                <div className="pipeline-node-title">Multi-Track Video & Subtitle Burn-In</div>
-              </div>
-
-              <div className="pipeline-arrow">↓</div>
-
-              <div className="pipeline-node output">
-                <div className="pipeline-node-header">
-                  <span className="pipeline-node-role" style={{ color: "var(--accent)" }}>04 // OUTPUT</span>
-                  <span className="pipeline-node-badge" style={{ color: "var(--accent)", borderColor: "var(--accent)" }}>READY</span>
-                </div>
-                <div className="pipeline-node-title" style={{ color: "var(--accent)" }}>Rendered Captioned Video (MP4)</div>
-              </div>
+            <div className="media-proof">
+              <figure><img src="/portfolio/four-stroke.jpg" alt="Rendered educational video still showing the four-stroke engine cycle" width={360} height={640} loading="lazy" /><figcaption>Four-stroke engine</figcaption></figure>
+              <figure><img src="/portfolio/refrigeration.jpg" alt="Rendered refrigerator explainer showing the refrigeration loop" width={360} height={640} loading="lazy" /><figcaption>Refrigeration cycle</figcaption></figure>
             </div>
           ) : isEmotionDetection ? (
             <div className="cv-inspector-frame">
@@ -1142,8 +1103,8 @@ function CaseStudy({ project }) {
         </div>
 
         <div className="case-study-visual-footer">
-          <span style={{ font: "400 9px 'DM Mono', monospace", color: "var(--muted)" }}>ENG_FLOW_v1.0</span>
-          <span style={{ font: "400 9px 'DM Mono', monospace", color: "var(--muted)" }}>STATUS: COMPILED</span>
+          <span style={{ font: "400 9px 'DM Mono', monospace", color: "var(--muted)" }}>{isVideoFactory ? "TAFEEM AI LABS" : "ENGINEERING OVERVIEW"}</span>
+          <span style={{ font: "400 9px 'DM Mono', monospace", color: "var(--muted)" }}>{isVideoFactory ? "ACTUAL VIDEO STILLS" : "PROJECT DETAILS"}</span>
         </div>
       </div>
       
@@ -1157,18 +1118,21 @@ function CaseStudy({ project }) {
         <div className="case-study-tabs">
           <button 
             className={`case-study-tab-btn ${activeTab === "overview" ? "active" : ""}`}
+            type="button" aria-pressed={activeTab === "overview"}
             onClick={() => setActiveTab("overview")}
           >
             CHALLENGE
           </button>
           <button 
             className={`case-study-tab-btn ${activeTab === "approach" ? "active" : ""}`}
+            type="button" aria-pressed={activeTab === "approach"}
             onClick={() => setActiveTab("approach")}
           >
             APPROACH
           </button>
           <button 
             className={`case-study-tab-btn ${activeTab === "solution" ? "active" : ""}`}
+            type="button" aria-pressed={activeTab === "solution"}
             onClick={() => setActiveTab("solution")}
           >
             SOLUTION
@@ -1349,11 +1313,12 @@ function CapabilitiesConsole() {
 export default function Home() {
   return (
     <main>
+      <a className="skip-link" href="#work">Skip to selected work</a>
       <div className="ambient-glow glow-hero" />
       <div className="ambient-glow glow-automation" />
 
       {/* NAVIGATION */}
-      <nav className="nav">
+      <nav className="nav" aria-label="Primary navigation">
         <a className="brand" href="#home">AISAN<span>.</span></a>
         <div className="nav-links">
           <a href="#work">Work</a>
@@ -1385,6 +1350,9 @@ export default function Home() {
                 <span>View My Work</span>
                 <span>↓</span>
               </a>
+              <a className="button secondary" href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download>
+                <span>Download Résumé</span><span aria-hidden="true">↓</span>
+              </a>
             </div>
             <div className="hero-meta">
               <span>Hyderabad, India</span>
@@ -1393,7 +1361,9 @@ export default function Home() {
             </div>
           </div>
 
-          <HeroVisualizer />
+          <figure className="hero-portrait">
+            <img src="/portfolio/profile.webp" alt="Portrait of Aisan Tafeem Amair" width={1145} height={1374} fetchPriority="high" />
+          </figure>
         </div>
       </section>
 
@@ -1621,10 +1591,11 @@ export default function Home() {
             <h2>Technical capabilities, in practice.</h2>
           </div>
           <p className="section-desc">
-            Explore representative code patterns across data, automation, and AI engineering. Explore these examples alongside the selected projects.
+            Explore representative code patterns across data, automation, and AI engineering.
           </p>
         </div>
         <CapabilitiesConsole />
+        <div className="training-demo"><HeroVisualizer /></div>
       </section>
 
       {/* TESTIMONIALS */}
