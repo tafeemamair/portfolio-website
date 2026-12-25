@@ -1028,8 +1028,8 @@ function CaseStudy({ project, showTitle = true }) {
             </div>
           ) : isVideoFactory ? (
             <div className="media-proof">
-              <figure><img src="/portfolio/four-stroke.jpg" alt="Rendered educational video still showing the four-stroke engine cycle" width={360} height={640} loading="lazy" /><figcaption>Four-stroke engine</figcaption></figure>
-              <figure><img src="/portfolio/refrigeration.jpg" alt="Rendered refrigerator explainer showing the refrigeration loop" width={360} height={640} loading="lazy" /><figcaption>Refrigeration cycle</figcaption></figure>
+              <figure><video controls muted playsInline preload="none" poster="/portfolio/four-stroke.jpg" width={360} height={640} aria-label="Eight-second silent preview of the four-stroke engine animation"><source src="/portfolio/engine-preview.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption>Four-stroke engine · 8s excerpt</figcaption></figure>
+              <figure><video controls muted playsInline preload="none" poster="/portfolio/refrigeration.jpg" width={360} height={640} aria-label="Eight-second silent preview of the refrigeration animation"><source src="/portfolio/refrigeration-preview.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption>Refrigeration cycle · 8s excerpt</figcaption></figure>
             </div>
           ) : isEmotionDetection ? (
             <div className="cv-inspector-frame">
@@ -1382,13 +1382,20 @@ const projectEvidence = {
 function ProjectEvidence({ project }) {
   const evidence = projectEvidence[project.title];
   if (!evidence) return null;
+  const crc = project.title === "Creator Retention Coach";
+  const ops = project.title === "AI Operations Agent";
+  const campaign = project.title === "CampaignCrew AI";
   return <div className={"project-evidence" + (evidence.media ? " project-evidence-media" : "")}>
     {evidence.media ? <div className="evidence-thumbnails">
       <div><img src="/portfolio/four-stroke.jpg" alt="Actual four-stroke engine educational video output" width={360} height={640} loading="lazy" /></div>
       <div><img src="/portfolio/refrigeration.jpg" alt="Actual refrigerator educational video output" width={360} height={640} loading="lazy" /></div>
+      <span className="evidence-play" aria-hidden="true">▶</span>
     </div> : evidence.image ? <img className="evidence-application" src="/emotion-detector-demo.png" alt="Actual Emotion Detection desktop application" width={996} height={788} loading="lazy" />
+      : crc ? <div className="evidence-diagram evidence-crc"><div className="evidence-input"><strong>Script</strong><i/><i/><i/></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-signal"><strong>5 retention signals</strong><span>Hook · Pacing · Emotion</span><span>Value · Call to action</span></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-output"><strong>3 rewrites</strong><span>Actionable options</span></div></div>
+      : ops ? <div className="evidence-diagram evidence-ops"><div className="evidence-input"><strong>Request</strong><span>Plan + tools</span></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-gate"><strong>Human approval</strong><span>Validate · Retry</span></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-output"><strong>Audit trail</strong><span>Persistent events</span></div></div>
+      : campaign ? <div className="evidence-diagram evidence-campaign"><div className="evidence-input"><strong>Campaign brief</strong></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-parallel"><div>Visual agent</div><div>Copy agent</div></div><span className="diagram-arrow" aria-hidden="true">→</span><div className="evidence-output"><strong>Review</strong><span>Approved export</span></div></div>
       : <div className="evidence-flow" aria-label="Architecture overview">{evidence.steps.map((step, index) => <React.Fragment key={step}><span className={index === evidence.steps.length - 1 ? "evidence-node outcome-node" : "evidence-node"}>{step}</span>{index < evidence.steps.length - 1 && <span aria-hidden="true" className="evidence-arrow">›</span>}</React.Fragment>)}</div>}
-    <div className="evidence-caption">{evidence.media || evidence.image ? "Actual project evidence" : "Workflow overview"}</div>
+    <div className="evidence-caption">{evidence.media ? "Actual project outputs · Watch previews in case study" : evidence.image ? "Actual project evidence" : "System workflow overview"}</div>
   </div>;
 }
 
@@ -1441,7 +1448,7 @@ export function Home() {
           <div className="eyebrow"><span className="dot" /> AVAILABLE FOR AI ENGINEERING &amp; CLIENT WORK</div>
           <p className="hero-name">Aisan Tafeem Amair <span>·</span> Founder, Tafeem AI Labs</p>
           <h1>AI systems that <em>work in the real world.</em></h1>
-          <p className="hero-text">AI &amp; ML Engineer building reliable agents, workflow automation and intelligent products. From problem definition to validated delivery.</p>
+          <p className="hero-text">I build AI agents, workflow automation and intelligent products that turn complex problems into reliable, usable systems.</p>
           <div className="hero-actions">
             <a className="button primary" href="#contact">Discuss a project <Icons.External /></a>
             <Link className="button secondary" href="/projects">Explore my work <Icons.External /></Link>
@@ -1462,14 +1469,14 @@ export function Home() {
     </section>
 
     <section id="work" className="section compact-section">
-      <div className="premium-section-heading"><div><h2>Selected work</h2><p>Projects that demonstrate AI engineering in practice.</p></div><Link className="compact-inline-link" href="/projects">All 8 projects <Icons.External /></Link></div>
+      <div className="premium-section-heading"><div><h2>Selected work</h2><p>Explore real products, engineered workflows and delivered outputs.</p></div><Link className="compact-inline-link" href="/projects">All 8 projects <Icons.External /></Link></div>
       <div className="compact-project-grid premium-project-grid">
         {featuredNames.map(name => projects.find(project => project.title === name)).filter(Boolean).map(project => <ProjectSummary key={project.title} project={project}/>)}
       </div>
     </section>
 
     <section id="services" className="section compact-section">
-      <div className="premium-section-heading"><div><h2>What I can help you build</h2><p>Engineering focused on practical outcomes, not just demonstrations.</p></div><Link className="compact-inline-link" href="/expertise">Explore expertise <Icons.External /></Link></div>
+      <div className="premium-section-heading"><div><h2>What I can help you build</h2><p>From the first technical conversation to a usable solution.</p></div><Link className="compact-inline-link" href="/expertise">Explore expertise <Icons.External /></Link></div>
       <div className="compact-service-grid premium-services">
         {[
           [Icons.AI, "AI agents", "Turn complex tasks into controlled workflows using tools, validation and human approval."],
