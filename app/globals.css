@@ -2382,3 +2382,45 @@ body { background:radial-gradient(ellipse at 76% 0%,rgba(0,210,255,.055),transpa
   .premium-project .compact-project-actions a { min-height:28px; display:inline-flex; align-items:center; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.premium-project,.project-evidence-link,.premium-hero .button{transition:none!important}}
+
+/* Verified credentials and award recognition */
+.recognition-home.section { padding-top:0; padding-bottom:24px; }
+.recognition-strip { display:flex; align-items:center; gap:12px; padding:12px 15px; border:1px solid rgba(232,190,99,.29); border-radius:7px; background:linear-gradient(100deg,rgba(232,190,99,.065),rgba(14,17,21,.6)); }
+.recognition-mark { color:#e9c77d; width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border:1px solid rgba(232,190,99,.25);border-radius:6px; }
+.recognition-strip > div { display:flex; flex-direction:column; gap:3px; flex:1; min-width:0; }
+.recognition-strip strong { color:#f3d699;font:700 13px var(--font-sans); }
+.recognition-strip > div > span { font:500 12px/1.4 var(--font-sans);color:var(--muted); }
+.recognition-link { display:inline-flex;align-items:center;gap:5px;color:#f3d699;font:700 12px var(--font-sans);white-space:nowrap; }
+.recognition-strip:hover { border-color:#e9c77d; }
+.award-card { display:grid;grid-template-columns:110px minmax(0,1fr);gap:23px;padding:25px;border:1px solid rgba(232,190,99,.35);border-radius:10px;background:linear-gradient(130deg,rgba(232,190,99,.08),var(--surface) 60%); }
+.award-number { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;align-self:stretch;border:1px solid rgba(232,190,99,.27);border-radius:7px;color:#f3d699;background:#211e16; }
+.award-number strong { font:600 38px/1 var(--font-serif); }
+.award-number span { font:600 10px var(--font-mono);letter-spacing:.12em; }
+.award-content .certification-type { color:#e9c77d; }
+.award-content h3 { margin:0 0 5px;font:700 25px var(--font-sans); }
+.award-content p { color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0; }
+.award-content .award-event { color:var(--text);font-weight:600; }
+.award-links { display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:15px; }
+.devpost-note { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding-top:14px;color:var(--muted);font-size:13px; }
+.credential-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.credential-grid .credential-card { grid-template-columns:46px minmax(0,1fr);gap:13px;padding:20px;border-radius:9px;box-shadow:none; }
+.credential-grid .certification-emblem { width:46px;height:46px;border-radius:7px;font-size:13px;letter-spacing:0; }
+.credential-grid .certification-type { font-size:10px;letter-spacing:.03em;margin-bottom:6px; }
+.credential-grid .certification-content h3 { font:700 18px/1.35 var(--font-sans); }
+.credential-grid .certification-issuer { font-size:13px;color:var(--text);margin:0 0 8px; }
+.credential-grid .certification-description { font-size:13px;line-height:1.6;color:var(--muted); }
+.credential-grid .certification-meta { font:500 12px/1.4 var(--font-sans);margin-top:13px;color:var(--muted); }
+@media(max-width:768px){
+.recognition-home.section{padding:0 18px 13px;}
+.recognition-strip{padding:10px;gap:8px;}
+.recognition-strip strong{font-size:12px;}
+.recognition-strip > div > span{font-size:10px;}
+.recognition-link{font-size:10px;}
+.recognition-mark{width:27px;height:27px;}
+.award-card{grid-template-columns:65px minmax(0,1fr);gap:12px;padding:14px;}
+.award-number strong{font-size:28px;}
+.award-content h3{font-size:20px;}
+.award-content p{font-size:13px;}
+.credential-grid{grid-template-columns:1fr;gap:10px;}
+.credential-grid .credential-card{padding:14px;}
+}

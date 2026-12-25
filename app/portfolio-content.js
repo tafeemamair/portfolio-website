@@ -1468,6 +1468,8 @@ export function Home() {
       <Link href="/projects"><strong>8</strong><span>Technical project case studies</span><Icons.External /></Link>
     </section>
 
+    <div className="section recognition-home"><Link href="/about#recognition" className="recognition-strip" aria-label="Read about the third-place Best Use of Moss award"><span className="recognition-mark" aria-hidden="true"><Icons.Star /></span><div><strong>3rd place · Best Use of Moss</strong><span>YC Fall 2026 × Moss · The Zero-Latency Builder Sprint</span></div><span className="recognition-link">View award <Icons.External /></span></Link></div>
+
     <section id="work" className="section compact-section">
       <div className="premium-section-heading"><div><h2>Selected work</h2><p>Explore real products, engineered workflows and delivered outputs.</p></div><Link className="compact-inline-link" href="/projects">All 8 projects <Icons.External /></Link></div>
       <div className="compact-project-grid premium-project-grid">
@@ -1790,6 +1792,15 @@ export function AboutPage() {
         <div className="about-quote route-quote"><p>“Understand the problem. Work with the data. Build the solution. Deliver something useful.”</p><strong>AISAN TAFEEM AMAIR</strong></div>
       </div>
     </section>
+      <section id="recognition" className="section compact-section recognition-section">
+        <div className="premium-section-heading"><div><h2>Honors &amp; recognition</h2><p>Recognition for building and presenting practical AI solutions.</p></div></div>
+        <article className="award-card">
+          <div className="award-number"><Icons.Star /><strong>3rd</strong><span>PLACE</span></div>
+          <div className="award-content"><span className="certification-type">HACKATHON AWARD · SEPTEMBER 2026</span><h3>Best Use of Moss</h3><p className="award-event">YC Fall 2026 × Moss: The Zero-Latency Builder Sprint</p><p>Recognized by AI House × HiDevs for LiveBrief, a real-time AI research copilot built around fast retrieval and traceable evidence. The organizer confirmed the third-place category award.</p>
+          <div className="award-links"><a className="compact-inline-link" href="https://devpost.com/software/livebrief" target="_blank" rel="noreferrer">Explore LiveBrief <Icons.External /></a><a className="compact-inline-link" href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer">LinkedIn honors <Icons.External /></a></div></div>
+        </article>
+        <div className="devpost-note"><span>Also built and submitted projects across in-person and online hackathons.</span><a href="https://devpost.com/aisantafeem/achievements" className="compact-inline-link" target="_blank" rel="noreferrer">Devpost achievements <Icons.External /></a></div>
+      </section>
       {/* CLIENT ENGAGEMENT & SUPPORT */}
       <section id="freelance-experience" className="section freelance-section">
         <div>
@@ -1879,37 +1890,15 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* CERTIFICATIONS */}
-      <section id="certifications" className="section certifications-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              PROFESSIONAL DEVELOPMENT
-            </span>
-            <h2>Learning by building.</h2>
-          </div>
-          <p className="section-desc">
-            Hands-on learning focused on practical AI systems, agent workflows, and production-oriented integration.
-          </p>
+      <section id="certifications" className="section compact-section certifications-section">
+        <div className="premium-section-heading"><div><h2>Certifications &amp; professional development</h2><p>Completed training, job simulations and hands-on learning, presented by credential type.</p></div><a className="compact-inline-link" href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer">LinkedIn <Icons.External /></a></div>
+        <div className="credential-grid">
+        {[{"initial":"AI","title":"Build with AI Bootcamp, Hyderabad","issuer":"Google for Developers · Hack2skill","date":"October 2026","type":"Participation certificate","description":"Hands-on practice in AI agents and generative AI workflows.","href":"https://certificate.hack2skill.com/verify/2026H2S10BWAIBHYD-P00188","label":"Verify certificate"},{"initial":"BCG","title":"BCG – Data Science Job Simulation","issuer":"Forage","date":"May 2026","type":"Job simulation completion","description":"Applied data science in a simulated business consulting context.","href":"https://www.linkedin.com/in/aisan-tafeem-amair-721400147/","label":"LinkedIn credential"},{"initial":"SN","title":"Welcome to ServiceNow (Zurich)","issuer":"ServiceNow University","date":"May 2026","type":"Micro-certification","description":"Hands-on introductory platform training and completion of the micro-certification."},{"initial":"Q","title":"Quantium – Data Analytics Job Simulation","issuer":"Forage","date":"April 2026","type":"Job simulation completion","description":"Applied retail analytics, customer insights and data-driven business recommendations.","href":"https://www.linkedin.com/in/aisan-tafeem-amair-721400147/","label":"LinkedIn credential"},{"initial":"DS","title":"Data Scientist Master’s Program","issuer":"Simplilearn","date":"March 2023","type":"Professional training completion","description":"Completed the Data Scientist training program, covering practical data science and machine learning."}].map(credential => <article className="certification-card credential-card" key={credential.title}>
+          <div className="certification-emblem" aria-hidden="true">{credential.initial}</div>
+          <div className="certification-content"><span className="certification-type">{credential.type}</span><h3>{credential.title}</h3><p className="certification-issuer">{credential.issuer}</p><p className="certification-description">{credential.description}</p><div className="certification-meta"><span>{credential.date}</span>{credential.href && <a className="compact-inline-link" href={credential.href} target="_blank" rel="noreferrer">{credential.label} <Icons.External /></a>}</div></div>
+        </article>)}
         </div>
-        <article className="certification-card">
-          <div className="certification-emblem" aria-hidden="true">AI</div>
-          <div className="certification-content">
-            <span className="certification-type">CERTIFICATE OF PARTICIPATION</span>
-            <h3>Build with AI Bootcamp, Hyderabad</h3>
-            <p className="certification-issuer">Google for Developers</p>
-            <p className="certification-description">
-              Participated in hands-on practice covering AI agents, workflow architecture, and integration of generative AI into production-ready systems.
-            </p>
-            <div className="certification-meta">
-              <span>Issued 14 October 2026</span>
-              <span className="certification-status">Participation certificate</span>
-            </div>
-          </div>
-        </article>
       </section>
-
 
     <section className="section route-next"><Link className="button secondary" href="/projects">View projects <Icons.External /></Link><Link className="button primary" href="/#contact">Work with me <Icons.External /></Link></section>
   </PortfolioShell>;
