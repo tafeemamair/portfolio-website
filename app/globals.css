@@ -2163,3 +2163,41 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
   .compact-disclosure { margin-top:10px; padding:0 12px 10px; }
   .footer { padding:20px; }
 }
+
+/* Multi-page navigation and focused route layout */
+.nav-links a[aria-current="page"] { color:var(--accent); }
+.nav-links a[aria-current="page"]::after { width:100%; }
+.compact-project-actions { display:flex; gap:8px 16px; flex-wrap:wrap; }
+.compact-project h3 a:hover { color:var(--accent); }
+.about-more { margin-top:14px; }
+.inner-page .route-heading { padding:126px 40px 30px; border-bottom:1px solid var(--line); }
+.route-heading h1 { font-size:clamp(38px,5vw,62px); margin:12px 0; }
+.route-heading p { color:var(--muted); font-size:16px; line-height:1.7; max-width:720px; margin:0; }
+.inner-page .section:not(.route-heading) { padding-top:56px; padding-bottom:56px; }
+.inner-page .section-heading { margin-bottom:28px; }
+.route-content > .compact-project-grid { gap:16px; }
+.route-next { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.route-next > .button { width:auto; }
+.about-profile { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); gap:44px; align-items:center; }
+.about-profile > div > p { color:var(--muted); font-size:15px; line-height:1.8; }
+.about-profile .hero-portrait { max-width:300px; grid-column:auto; grid-row:auto; width:100%; }
+.route-quote { margin-top:20px; }
+.detail-explanation-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px; }
+.detail-explanation-grid > article { border:1px solid var(--line-light); padding:20px; background:var(--surface); }
+.detail-explanation-grid p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+@media(max-width:768px){
+  .inner-page .route-heading { padding:124px 18px 22px; }
+  .route-heading h1 { font-size:36px; }
+  .route-heading p { font-size:14px; }
+  .inner-page .section:not(.route-heading) { padding-top:30px; padding-bottom:30px; }
+  .about-profile { grid-template-columns:1fr; gap:20px; }
+  .about-profile .hero-portrait { max-width:220px; }
+  .detail-explanation-grid { grid-template-columns:1fr; gap:10px; }
+  .detail-explanation-grid > article { padding:14px; }
+  .route-next > .button { flex:1 1 auto; }
+  .route-content > .compact-project-grid { gap:10px; }
+}
+
+.inner-page .route-jump.section { padding-top:14px; padding-bottom:14px; display:flex; gap:8px 22px; flex-wrap:wrap; }
+.route-jump a { font-size:13px; color:var(--accent); font-weight:600; padding:5px 0; }
+.route-jump a:hover { text-decoration:underline; }
