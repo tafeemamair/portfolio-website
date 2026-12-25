@@ -431,11 +431,33 @@ wb.save("weekly_report_automated.xlsx")`
 
 const projects = [
   {
+    tag: "APPLIED GENERATIVE AI",
+    title: "ReplyGuard AI",
+    description: "A communication coach that analyzes message tone and potential misunderstandings, then drafts three alternative replies.",
+    tech: ["Next.js", "Gemini Interactions API", "Server-side API"],
+    href: "https://github.com/tafeemamair/replyguard-ai",
+    flow: ["Message", "Tone analysis", "Risk review", "Three replies"],
+    challenge: "Sensitive messages can be misread when tone, relationship context, or intent is unclear.",
+    approach: "Built a server-side Gemini integration with structured inputs, validation, and distinct diplomatic, direct, and assertive response options.",
+    solution: "An interactive MVP built during the Airtribe AI product workshop, with copyable replies and no application database for messages."
+  },
+  {
+    tag: "MULTI-AGENT WORKFLOW",
+    title: "CampaignCrew AI",
+    description: "Visual and copy agents turn a campaign brief into creative direction, platform-specific content and a calendar, with human approval before export.",
+    tech: ["Next.js", "FastAPI", "Supabase", "Lyzr", "BAND"],
+    href: "https://github.com/tafeemamair/campaigncrew-ai",
+    flow: ["Campaign brief", "Visual agent", "Copy agent", "Human review", "Export"],
+    challenge: "Campaign planning requires alignment between visual direction, copy, and distribution.",
+    approach: "Created an agent-to-agent workflow with owner-scoped history, approval gates, private artifact storage, and approved-only export.",
+    solution: "A hackathon project with an authenticated application and a separate public fixture-only demonstration."
+  },
+  {
     tag: "AUTONOMOUS AI AGENT",
     title: "Taf’s Pilot",
     description: "An autonomous AI video-production agent that plans work, uses typed tools, asks for human input when needed, inspects generated media, and self-corrects before delivery.",
     tech: ["Amazon Strands", "AWS Bedrock", "Pydantic", "FFmpeg", "FFprobe"],
-    href: "https://github.com/tafeemamair/Tafs-Pilot",
+    href: null,
     flow: ["Understand", "Plan", "Ask", "Produce", "Inspect", "Correct", "Deliver"],
     challenge: "Video production becomes difficult to scale when planning, asset generation, rendering, inspection, and correction are disconnected manual steps.",
     approach: "Built an agentic production loop around Amazon Strands with typed tools, structured state, human-in-the-loop checkpoints, media inspection, and deterministic rendering/QC layers.",
@@ -446,7 +468,7 @@ const projects = [
     title: "AI Operations Agent",
     description: "An agentic operations system that converts natural-language requests into planned, tool-driven workflows with deterministic validation, human approval, failure recovery, and persistent audit events.",
     tech: ["OpenAI Agents SDK", "FastAPI", "Pydantic", "SQLite", "Next.js"],
-    href: "https://github.com/tafeemamair/ai-operations-agent",
+    href: null,
     flow: ["Request", "Plan", "Tools", "Validate", "Approve", "Recover", "Audit"],
     challenge: "Business workflows need more than an LLM response: actions must have explicit state, validation, approval boundaries, and predictable failure handling.",
     approach: "Designed a structured workflow engine around the OpenAI Agents SDK, deterministic tool contracts, Pydantic state, bounded retries, approval gates, SQLite persistence, and an operations console.",
@@ -457,7 +479,7 @@ const projects = [
     title: "Verified Shopping Assistant",
     description: "A tool-using shopping agent that separates LLM reasoning from deterministic offer verification so unverified mandatory fees cannot be presented as the cheapest confirmed deal.",
     tech: ["Google ADK", "Gemini", "Python", "Deterministic Policy", "34 Tests"],
-    href: "https://github.com/tafeemamair/verified-shopping-assistant",
+    href: null,
     flow: ["Search", "Verify", "Filter", "Rank", "Explain"],
     challenge: "The lowest listed price is not always the lowest verified price when mandatory charges or offer conditions are missing or uncertain.",
     approach: "Used Google ADK and Gemini for agent reasoning and tool selection, while keeping eligibility, fee verification, ranking, and rejection rules deterministic and testable.",
@@ -466,22 +488,24 @@ const projects = [
   {
     tag: "AI APPLICATION",
     title: "Creator Retention Coach",
-    description: "An AI product that turns audience-retention signals into practical creator guidance through an interactive web experience with payment-gated access.",
+    description: "A live AI script-analysis product that identifies potential retention risks and offers practical rewrites before filming.",
     tech: ["Next.js", "React", "OpenAI", "Razorpay"],
-    href: "https://github.com/tafeemamair/creator-retention-coach",
-    challenge: "Creators often have retention data without a clear path from audience signals to concrete content decisions.",
-    approach: "Combined retention analysis, an OpenAI-powered recommendation layer, an interactive dashboard, and a verified payment flow with server-side entitlement checks.",
-    solution: "A client-facing AI product that transforms uploaded retention information into structured strategy recommendations while keeping paid access behind server-side verification."
+    href: "https://www.creatorretentioncoach.in/",
+    linkLabel: "View Live Product",
+    flow: ["Script", "Five-signal score", "Risk analysis", "Rewrites"],
+    challenge: "Creators need actionable guidance on script quality before investing time in recording and editing.",
+    approach: "Combined structured script diagnostics, an AI recommendation layer, an interactive dashboard, and server-side access controls.",
+    solution: "A client-facing product that highlights script-level retention risks and supplies alternative rewrites; predictions do not guarantee actual audience retention."
   },
   {
     tag: "DETERMINISTIC AUTOMATION",
     title: "AI Video Factory",
-    description: "A deterministic media pipeline that turns structured scripts and assets into validated, captioned MP4 output using Python, FFmpeg, FFprobe, and explicit failure handling.",
-    tech: ["Python", "FFmpeg", "FFprobe", "Automation", "9 Tests"],
-    href: "https://github.com/tafeemamair/ai-video-factory",
+    description: "A media automation pipeline that turns structured scripts and assets into captioned MP4s. The newer workflow includes Remotion and Three.js animation, narration, and output validation.",
+    tech: ["Python", "FFmpeg", "FFprobe", "Remotion", "Three.js"],
+    href: null,
     challenge: "Automated media generation still needs a reliable production layer for validation, asset handling, rendering, and output quality checks.",
     approach: "Built a deterministic Python orchestration layer with structured script validation, content-key asset handling, subtitle generation, FFmpeg rendering, and FFprobe duration validation.",
-    solution: "A reproducible local media pipeline that converts structured project inputs into a final MP4 and fails explicitly when required production conditions are not met."
+    solution: "A reproducible workflow tested through educational short-form videos, with explicit validation of media output and timing."
   },
   {
     tag: "DEEP LEARNING / COMPUTER VISION",
@@ -596,9 +620,9 @@ function HeroVisualizer() {
             boxShadow: isRunning ? "0 0 8px var(--accent)" : "none",
             marginRight: 8
           }} />
-          MODEL_TRAINING_MONITOR
+          ML TRAINING SIMULATION
         </span>
-        <span className="visual-status">{isRunning ? "RUNNING" : "CONVERGED"}</span>
+        <span className="visual-status">{isRunning ? "SIMULATING" : "DEMO COMPLETE"}</span>
       </div>
       <div className="visual-body">
         <div style={{ 
@@ -812,7 +836,7 @@ function CRCProductVisual() {
         </div>
         <div className="crc-window-status">
           <span className="crc-live-dot" />
-          <span>LIVE PRODUCTION</span>
+          <span>ILLUSTRATIVE DEMO</span>
         </div>
       </div>
 
@@ -820,7 +844,7 @@ function CRCProductVisual() {
         <div className="crc-dashboard-top">
           <div>
             <div className="crc-dash-label">RETENTION DIAGNOSTIC ENGINE</div>
-            <div className="crc-dash-title">Short-Form Video Analysis #4182</div>
+            <div className="crc-dash-title">Example retention-risk visualization</div>
           </div>
           <div className="crc-dash-badge">
             <span>Next.js · OpenAI · Razorpay</span>
@@ -830,7 +854,7 @@ function CRCProductVisual() {
         {/* Dynamic Retention Graph */}
         <div className="crc-graph-card">
           <div className="crc-graph-header">
-            <span className="crc-graph-title">RETENTION CURVE & DROP-OFF TELEMETRY</span>
+            <span className="crc-graph-title">ILLUSTRATIVE RETENTION CURVE</span>
             <div className="crc-segment-toggles">
               <button 
                 type="button"
@@ -957,7 +981,7 @@ function CRCProductVisual() {
 
       <div className="crc-window-footer">
         <span>ARCH: NEXT.JS APP ROUTER + OPENAI + RAZORPAY ENTITLEMENT</span>
-        <span>PRODUCTION SAAS</span>
+        <span>DEMO DATA</span>
       </div>
     </div>
   );
@@ -1200,9 +1224,13 @@ function CaseStudy({ project }) {
         </div>
 
         <div className="case-study-links">
-          <a className="case-study-link" href={project.href} target="_blank" rel="noreferrer">
-            View Source Code <Icons.External />
-          </a>
+          {project.href ? (
+            <a className="case-study-link" href={project.href} target="_blank" rel="noreferrer">
+              {project.linkLabel || "View Source Code"} <Icons.External />
+            </a>
+          ) : (
+            <a className="case-study-link" href="#contact">Request a project walkthrough <Icons.External /></a>
+          )}
         </div>
       </div>
     </article>
@@ -1328,8 +1356,8 @@ export default function Home() {
       <nav className="nav">
         <a className="brand" href="#home">AISAN<span>.</span></a>
         <div className="nav-links">
-          <a href="#services">Services</a>
           <a href="#work">Work</a>
+          <a href="#services">Services</a>
           <a href="#about">About</a>
           <a href="#process">Process</a>
         </div>
@@ -1343,10 +1371,10 @@ export default function Home() {
       <section id="home" className="hero section">
         <div className="hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="dot" /> AVAILABLE FOR PROJECTS</div>
-            <h1>Building <em>AI agents, automation, and intelligent systems.</em></h1>
+            <div className="eyebrow"><span className="dot" /> OPEN TO AI ENGINEERING & CLIENT PROJECTS</div>
+            <h1>Aisan Tafeem Amair.<br/><em>AI &amp; ML Engineer.</em></h1>
             <p className="hero-text">
-              I build practical AI systems that reason, use tools, automate workflows, and turn data into decisions — with machine learning as the foundation.
+              Founder of Tafeem AI Labs. I build tool-using AI agents, reliable automation, and data-driven products that solve practical problems.
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#contact">
@@ -1359,9 +1387,9 @@ export default function Home() {
               </a>
             </div>
             <div className="hero-meta">
-              <span>Based in India</span>
+              <span>Hyderabad, India</span>
               <span>•</span>
-              <span>Remote / Freelance</span>
+              <span>Remote / Freelance / AI roles</span>
             </div>
           </div>
 
@@ -1440,6 +1468,104 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FLAGSHIP PRODUCT — CREATOR RETENTION COACH */}
+      <section id="flagship-product" className="section flagship-section">
+        <div className="flagship-container">
+          <div className="flagship-content">
+            <div className="flagship-eyebrow">
+              <span className="flagship-live-dot" />
+              <span>FLAGSHIP PRODUCT</span>
+            </div>
+            <h2>Creator Retention Coach</h2>
+            <p className="flagship-subtitle">
+              AI script analysis for short-form video creators
+            </p>
+            <p className="flagship-desc">
+              A live AI product that evaluates scripts before filming, flags potential drop-off risks using five retention signals, and generates three alternative rewrites for creators. The adjacent chart is illustrative, not measured audience data.
+            </p>
+
+            {/* Product Workflow */}
+            <div className="flagship-workflow">
+              <div className="flagship-workflow-header">
+                <span className="flagship-workflow-label">PRODUCT WORKFLOW</span>
+                <span className="flagship-workflow-chain">Analyze → Diagnose → Improve → Re-analyze</span>
+              </div>
+              <div className="flagship-workflow-grid">
+                <div className="flagship-step">
+                  <div className="flagship-step-num">01</div>
+                  <div className="flagship-step-title">Analyze</div>
+                  <p>Receives a short-form video script.</p>
+                </div>
+                <div className="flagship-step">
+                  <div className="flagship-step-num">02</div>
+                  <div className="flagship-step-title">Diagnose</div>
+                  <p>Scores hook, pacing, emotion, value, and call to action.</p>
+                </div>
+                <div className="flagship-step">
+                  <div className="flagship-step-num">03</div>
+                  <div className="flagship-step-title">Improve</div>
+                  <p>Highlights potential drop-off risks and offers three rewrites.</p>
+                </div>
+                <div className="flagship-step">
+                  <div className="flagship-step-num">04</div>
+                  <div className="flagship-step-title">Re-analyze</div>
+                  <p>Lets creators refine the script before recording.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flagship-meta">
+              <div className="flagship-tech-pills">
+                <span className="flagship-tech-pill">Next.js</span>
+                <span className="flagship-tech-pill">React</span>
+                <span className="flagship-tech-pill">OpenAI</span>
+                <span className="flagship-tech-pill">Razorpay</span>
+                <span className="flagship-tech-pill">Script Analytics</span>
+              </div>
+              <div className="flagship-cta-wrap">
+                <a
+                  className="button primary flagship-cta"
+                  href="https://www.creatorretentioncoach.in/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>View Live Product</span>
+                  <Icons.External />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="flagship-visual-col">
+            <CRCProductVisual />
+          </div>
+        </div>
+      </section>
+
+      {/* SELECTED WORK */}
+      <section id="work" className="section">
+        <div className="section-heading">
+          <div>
+            <span className="section-kicker">
+              <span className="section-kicker-dot" />
+              SELECTED WORK
+            </span>
+            <h2>Systems I’ve actually built.</h2>
+          </div>
+          <p className="section-desc">
+            A progression from machine learning and deterministic automation to tool-using agents and production-oriented intelligent systems.{" "}
+            <a href="https://github.com/tafeemamair" target="_blank" rel="noreferrer" style={{ textDecoration: "underline", color: "var(--accent)", display: "inline-flex", alignItems: "center", gap: 4 }}>
+              View GitHub <Icons.External />
+            </a>
+          </p>
+        </div>
+        <div className="projects-list">
+          {projects.map((project) => (
+            <CaseStudy project={project} key={project.title} />
+          ))}
+        </div>
+      </section>
+
       {/* SERVICES WITH STRUCTURED CARDS & WORKFLOW VISUAL */}
       <section id="services" className="section">
         <div className="section-heading">
@@ -1495,108 +1621,10 @@ export default function Home() {
             <h2>Technical capabilities, in practice.</h2>
           </div>
           <p className="section-desc">
-            Explore representative code patterns across data, automation, and AI engineering. The strongest evidence lives in the production-oriented projects below.
+            Explore representative code patterns across data, automation, and AI engineering. Explore these examples alongside the selected projects.
           </p>
         </div>
         <CapabilitiesConsole />
-      </section>
-
-      {/* FLAGSHIP PRODUCT — CREATOR RETENTION COACH */}
-      <section id="flagship-product" className="section flagship-section">
-        <div className="flagship-container">
-          <div className="flagship-content">
-            <div className="flagship-eyebrow">
-              <span className="flagship-live-dot" />
-              <span>FLAGSHIP PRODUCT</span>
-            </div>
-            <h2>Creator Retention Coach</h2>
-            <p className="flagship-subtitle">
-              Production AI SaaS for short-form content analysis and retention optimization
-            </p>
-            <p className="flagship-desc">
-              A dedicated production platform built to analyze audience retention curves for short-form video content. It detects second-by-second viewer drop-off points, diagnoses pacing and structural bottlenecks, and delivers actionable, timestamp-specific editorial guidance.
-            </p>
-
-            {/* Product Workflow */}
-            <div className="flagship-workflow">
-              <div className="flagship-workflow-header">
-                <span className="flagship-workflow-label">PRODUCT WORKFLOW</span>
-                <span className="flagship-workflow-chain">Analyze → Diagnose → Improve → Re-analyze</span>
-              </div>
-              <div className="flagship-workflow-grid">
-                <div className="flagship-step">
-                  <div className="flagship-step-num">01</div>
-                  <div className="flagship-step-title">Analyze</div>
-                  <p>Ingests retention curves and viewer drop-off timestamp data.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">02</div>
-                  <div className="flagship-step-title">Diagnose</div>
-                  <p>Identifies hook drop-offs, pacing sags, and behavioral patterns.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">03</div>
-                  <div className="flagship-step-title">Improve</div>
-                  <p>Generates targeted script, edit, and pacing adjustments.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">04</div>
-                  <div className="flagship-step-title">Re-analyze</div>
-                  <p>Evaluates revised video iterations against retention benchmarks.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flagship-meta">
-              <div className="flagship-tech-pills">
-                <span className="flagship-tech-pill">Next.js</span>
-                <span className="flagship-tech-pill">React</span>
-                <span className="flagship-tech-pill">OpenAI</span>
-                <span className="flagship-tech-pill">Razorpay</span>
-                <span className="flagship-tech-pill">Time-Series Analytics</span>
-              </div>
-              <div className="flagship-cta-wrap">
-                <a
-                  className="button primary flagship-cta"
-                  href="https://www.creatorretentioncoach.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>View Live Product</span>
-                  <Icons.External />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="flagship-visual-col">
-            <CRCProductVisual />
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTED WORK */}
-      <section id="work" className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              SELECTED WORK
-            </span>
-            <h2>Systems I’ve actually built.</h2>
-          </div>
-          <p className="section-desc">
-            A progression from machine learning and deterministic automation to tool-using agents and production-oriented intelligent systems.{" "}
-            <a href="https://github.com/tafeemamair" target="_blank" rel="noreferrer" style={{ textDecoration: "underline", color: "var(--accent)", display: "inline-flex", alignItems: "center", gap: 4 }}>
-              View GitHub <Icons.External />
-            </a>
-          </p>
-        </div>
-        <div className="projects-list">
-          {projects.map((project) => (
-            <CaseStudy project={project} key={project.title} />
-          ))}
-        </div>
       </section>
 
       {/* TESTIMONIALS */}
@@ -1659,7 +1687,7 @@ export default function Home() {
           <h2>Engineering discipline. <em>AI systems thinking.</em></h2>
           <p>I'm Aisan Tafeem Amair, an AI & ML Engineer focused on AI agents, automation, and intelligent systems.</p>
           <p>My background in Mechanical Engineering trained me to approach problems systematically — breaking complex problems down, understanding constraints, and working toward practical solutions. I later transitioned into Data Science, Machine Learning, and AI, combining that engineering discipline with modern data and AI technologies.</p>
-          <p>Today, I work across data analysis, machine learning, AI applications, agentic workflows, automation, and technical problem-solving — with a focus on building systems that are useful, testable, and understandable.</p>
+          <p>I founded Tafeem AI Labs to bring practical AI, automation, data solutions, and AI-assisted media production to businesses. My personal work focuses on useful, testable, and understandable systems.</p>
         </div>
         <div className="about-quote">
           <Icons.Quote />
@@ -1775,9 +1803,9 @@ export default function Home() {
             <span className="section-kicker-dot" />
             CONTACT
           </span>
-          <h2>Have a project or task to solve?</h2>
+          <h2>Let’s build something useful.</h2>
           <p className="section-desc" style={{ maxWidth: 500, margin: "0 auto 32px" }}>
-            Send over the details of your project requirements. I will review the technical scope, pricing, and estimated turnaround.
+            For AI engineering roles, contract opportunities, or business projects, send me a brief description of what you need. I’m based in Hyderabad and available remotely.
           </p>
           <a className="contact-email" href="mailto:aisantafeem@gmail.com">
             <Icons.Mail />
