@@ -1369,104 +1369,127 @@ function PageHeading({ title, description, back = false }) {
     <p>{description}</p>
   </header>;
 }
+const projectEvidence = {
+  "Creator Retention Coach": { label: "LIVE AI PRODUCT", result: "Five-signal script diagnosis · Three rewrite options", steps: ["Script", "Risk analysis", "Rewrites"] },
+  "AI Operations Agent": { label: "RELIABLE AGENT WORKFLOW", result: "Human approvals · Retries · Persistent audit events", steps: ["Request", "Plan + tools", "Approve", "Audit"] },
+  "CampaignCrew AI": { label: "MULTI-AGENT SYSTEM", result: "Visual and copy collaboration · Approved-only export", steps: ["Brief", "Visual + copy", "Review", "Export"] },
+  "AI Video Factory": { label: "ACTUAL VIDEO OUTPUTS", result: "Structured scripts → captioned, validated MP4s", media: true },
+  "ReplyGuard AI": { label: "WORKING MVP", result: "Tone and risk analysis · Three reply styles", steps: ["Message", "Risk analysis", "Replies"] },
+  "Taf’s Pilot": { label: "AGENTIC MEDIA PRODUCTION", result: "Human checkpoints · Render inspection · Recovery", steps: ["Plan", "Produce", "Inspect", "Correct"] },
+  "Verified Shopping Assistant": { label: "DETERMINISTIC VERIFICATION", result: "Verified mandatory fees · Policy-based ranking", steps: ["Search", "Verify", "Rank"] },
+  "Emotion Detection System": { label: "COMPUTER VISION APPLICATION", result: "Custom CNN · Seven emotion categories", image: true },
+};
+function ProjectEvidence({ project }) {
+  const evidence = projectEvidence[project.title];
+  if (!evidence) return null;
+  return <div className={"project-evidence" + (evidence.media ? " project-evidence-media" : "")}>
+    {evidence.media ? <div className="evidence-thumbnails">
+      <div><img src="/portfolio/four-stroke.jpg" alt="Actual four-stroke engine educational video output" width={360} height={640} loading="lazy" /></div>
+      <div><img src="/portfolio/refrigeration.jpg" alt="Actual refrigerator educational video output" width={360} height={640} loading="lazy" /></div>
+    </div> : evidence.image ? <img className="evidence-application" src="/emotion-detector-demo.png" alt="Actual Emotion Detection desktop application" width={996} height={788} loading="lazy" />
+      : <div className="evidence-flow" aria-label="Architecture overview">{evidence.steps.map((step, index) => <React.Fragment key={step}><span className={index === evidence.steps.length - 1 ? "evidence-node outcome-node" : "evidence-node"}>{step}</span>{index < evidence.steps.length - 1 && <span aria-hidden="true" className="evidence-arrow">›</span>}</React.Fragment>)}</div>}
+    <div className="evidence-caption">{evidence.media || evidence.image ? "Actual project evidence" : "Workflow overview"}</div>
+  </div>;
+}
+
 function ProjectSummary({ project }) {
   const isCRC = project.title === "Creator Retention Coach";
   const slug = slugByTitle[project.title];
-  return <article className="compact-project" id={isCRC ? "flagship-product" : undefined}>
-    <span className="compact-project-tag">{isCRC ? "LIVE PRODUCT" : project.tag}</span>
-    <h3><Link href={"/projects/" + slug}>{project.title}</Link></h3>
-    <p>{compactDescriptions[project.title] || project.description}</p>
-    <div className="compact-tech">
-      {project.tech.slice(0,3).map(tech => <span key={tech}>{tech}</span>)}
-    </div>
-    <div className="compact-project-actions">
-      <Link href={"/projects/" + slug}>View case study <Icons.External /></Link>
-      {project.href && <a href={project.href} target="_blank" rel="noreferrer">{project.linkLabel || "Source code"} <Icons.External /></a>}
+  const evidence = projectEvidence[project.title];
+  return <article className="premium-project compact-project" id={isCRC ? "flagship-product" : undefined}>
+    <Link href={"/projects/" + slug} className="project-evidence-link" aria-label={"View " + project.title + " case study"}><ProjectEvidence project={project} /></Link>
+    <div className="premium-project-body">
+      <span className="compact-project-tag">{isCRC ? "LIVE PRODUCT" : project.tag}</span>
+      <h3><Link href={"/projects/" + slug}>{project.title}</Link></h3>
+      <p>{compactDescriptions[project.title] || project.description}</p>
+      {evidence && <p className="project-result"><Icons.Check /> {evidence.result}</p>}
+      <div className="compact-tech">
+        {project.tech.slice(0,3).map(tech => <span key={tech}>{tech}</span>)}
+      </div>
+      <div className="compact-project-actions">
+        <Link href={"/projects/" + slug} className="project-primary-link">View case study <Icons.External /></Link>
+        {project.href && <a href={project.href} target="_blank" rel="noreferrer">{project.linkLabel || "Source code"} <Icons.External /></a>}
+      </div>
     </div>
   </article>;
 }
 
+function ContactPanel() {
+  const [copied, setCopied] = useState(false);
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText("aisantafeem@gmail.com"); setCopied(true); }
+    catch { setCopied(false); }
+  }
+  return <section id="contact" className="section compact-section premium-contact">
+    <div className="contact-intro"><h2>Have a challenge worth solving?</h2>
+      <p>Tell me what you need to build, automate or improve. Let’s find the right technical approach.</p>
+      <div className="contact-email-row"><a href="mailto:aisantafeem@gmail.com">aisantafeem@gmail.com</a><button type="button" onClick={copyEmail} aria-label={copied ? "Email copied" : "Copy email address"}><Icons.Copy /> {copied ? "Copied" : "Copy"}</button><span aria-live="polite" className="sr-only">{copied ? "Email copied to clipboard" : ""}</span></div>
+    </div>
+    <div className="contact-options">
+      <article><h3>For businesses</h3><p>AI solutions, workflow automation, data projects and technical consulting.</p><a href="mailto:aisantafeem@gmail.com?subject=AI%20Project%20Enquiry" className="button primary">Discuss a project <Icons.External /></a></article>
+      <article><h3>For recruiters</h3><p>AI engineering roles, contracts and technical collaborations.</p><a href="mailto:aisantafeem@gmail.com?subject=AI%20Engineering%20Opportunity" className="button secondary">Get in touch <Icons.External /></a><a href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download className="compact-inline-link">Download résumé ↓</a></article>
+    </div>
+    <div className="contact-socials"><a href="https://github.com/tafeemamair" target="_blank" rel="noreferrer"><Icons.GitHub /> GitHub</a><a href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer"><Icons.LinkedIn /> LinkedIn</a></div>
+  </section>;
+}
+
 export function Home() {
   return <PortfolioShell>
-      {/* HERO SECTION */}
-      <section id="home" className="hero section">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="dot" /> OPEN TO AI ENGINEERING & CLIENT PROJECTS</div>
-            <h1>Aisan Tafeem Amair.<br/><em>AI &amp; ML Engineer.</em></h1>
-            <p className="hero-text">
-              Founder of Tafeem AI Labs. I build tool-using AI agents, reliable automation, and data-driven products that solve practical problems.
-            </p>
-            <div className="hero-actions">
-              <a className="button primary" href="#contact">
-                <span>Work With Me</span>
-                <Icons.External />
-              </a>
-              <Link className="button secondary" href="/projects">
-                <span>View My Work</span>
-                <Icons.External />
-              </Link>
-              <a className="button secondary" href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download>
-                <span>Download Résumé</span><span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="hero-meta">
-              <span>Hyderabad, India</span>
-              <span>•</span>
-              <span>Remote / Freelance / AI roles</span>
-            </div>
+    <section id="home" className="hero section premium-hero">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="dot" /> AVAILABLE FOR AI ENGINEERING &amp; CLIENT WORK</div>
+          <p className="hero-name">Aisan Tafeem Amair <span>·</span> Founder, Tafeem AI Labs</p>
+          <h1>AI systems that <em>work in the real world.</em></h1>
+          <p className="hero-text">AI &amp; ML Engineer building reliable agents, workflow automation and intelligent products. From problem definition to validated delivery.</p>
+          <div className="hero-actions">
+            <a className="button primary" href="#contact">Discuss a project <Icons.External /></a>
+            <Link className="button secondary" href="/projects">Explore my work <Icons.External /></Link>
           </div>
-
-          <figure className="hero-portrait">
-            <img src="/portfolio/profile.webp" alt="Portrait of Aisan Tafeem Amair" width={1145} height={1374} fetchPriority="high" />
-          </figure>
+          <div className="hero-meta"><a href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download>Download résumé ↓</a><span>Hyderabad, India · Remote</span></div>
         </div>
-      </section>
+        <figure className="hero-portrait">
+          <img src="/portfolio/profile.webp" alt="Portrait of Aisan Tafeem Amair" width={1145} height={1374} fetchPriority="high" />
+          <figcaption><strong>Aisan Tafeem Amair</strong><span>AI &amp; ML Engineer</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
+    <section className="section credibility-bar" id="freelance-experience" aria-label="Portfolio and client experience">
+      <a href="https://www.fiverr.com/tafeem_amair" target="_blank" rel="noreferrer"><strong>4.9<span>/5</span></strong><span>Fiverr rating · 10+ reviews</span><Icons.External /></a>
+      <div><strong>13<span>+</span></strong><span>Completed contracts and orders</span></div>
+      <Link href="/projects"><strong>8</strong><span>Technical project case studies</span><Icons.External /></Link>
+    </section>
 
     <section id="work" className="section compact-section">
-      <div className="compact-section-heading"><h2>Selected work</h2><Link className="compact-inline-link" href="/projects">All 8 projects <Icons.External /></Link></div>
-      <div className="compact-project-grid">
+      <div className="premium-section-heading"><div><h2>Selected work</h2><p>Projects that demonstrate AI engineering in practice.</p></div><Link className="compact-inline-link" href="/projects">All 8 projects <Icons.External /></Link></div>
+      <div className="compact-project-grid premium-project-grid">
         {featuredNames.map(name => projects.find(project => project.title === name)).filter(Boolean).map(project => <ProjectSummary key={project.title} project={project}/>)}
       </div>
     </section>
-      <section id="services" className="section compact-section">
-        <div className="compact-section-heading"><h2>How I can help</h2><Link className="compact-inline-link" href="/expertise">Explore expertise <Icons.External /></Link></div>
-        <div className="compact-service-grid">
-          {services.map(service => { const Icon = service.icon; return (
-            <article key={service.title} className="compact-service">
-              <Icon /><div><h3>{service.title}</h3><p>{service.items.join(" · ")}</p></div>
-            </article>
-          ); })}
-        </div>
-      </section>
 
-      <section id="about" className="section compact-section">
-        <div className="compact-section-heading"><h2>About me</h2></div>
-        <div className="compact-about-grid">
-          <div>
-            <p className="compact-about-copy">My mechanical engineering coursework shaped how I approach problems. I transitioned into data science, ML and AI, and now build practical systems with validation, clear boundaries and reliable delivery. I founded Tafeem AI Labs to bring these capabilities to businesses.</p>
-            <a className="compact-inline-link" href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download>Download résumé ↓</a>
-          </div>
-          <div id="freelance-experience" className="compact-proof">
-            <div><strong>4.9/5</strong><span>Fiverr rating across 10+ reviews</span></div>
-            <div><strong>13+</strong><span>Completed contracts and orders</span></div>
-            <a href="https://www.fiverr.com/tafeem_amair" target="_blank" rel="noreferrer" className="compact-inline-link">Fiverr profile <Icons.External /></a>
-          </div>
-        </div>
-        <Link className="compact-inline-link about-more" href="/about">Experience and client feedback <Icons.External /></Link>
-      </section>
-      <section id="contact" className="section compact-section compact-contact">
-        <h2>Let’s build something useful.</h2>
-        <p>Open to AI engineering roles, contract opportunities and business projects.</p>
-        <div className="compact-contact-links">
-          <a className="button primary" href="mailto:aisantafeem@gmail.com"><Icons.Mail /> Email me</a>
-          <a className="button secondary" href="https://github.com/tafeemamair" target="_blank" rel="noreferrer"><Icons.GitHub /> GitHub</a>
-          <a className="button secondary" href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer"><Icons.LinkedIn /> LinkedIn</a>
-        </div>
-      </section>
+    <section id="services" className="section compact-section">
+      <div className="premium-section-heading"><div><h2>What I can help you build</h2><p>Engineering focused on practical outcomes, not just demonstrations.</p></div><Link className="compact-inline-link" href="/expertise">Explore expertise <Icons.External /></Link></div>
+      <div className="compact-service-grid premium-services">
+        {[
+          [Icons.AI, "AI agents", "Turn complex tasks into controlled workflows using tools, validation and human approval."],
+          [Icons.Automation, "Workflow automation", "Reduce repetitive manual operations with API integrations and reliable orchestration."],
+          [Icons.ML, "Applied machine learning", "Develop predictive, classification and computer vision solutions using appropriate data and models."],
+          [Icons.Data, "Data & analytics", "Convert raw data into meaningful reports, dashboards and practical decisions."]
+        ].map(([Icon,title,description]) => <article className="compact-service" key={title}><span className="premium-service-icon"><Icon /></span><div><h3>{title}</h3><p>{description}</p></div></article>)}
+      </div>
+    </section>
 
-    </PortfolioShell>;
+    <section id="about" className="section compact-section premium-about">
+      <div>
+        <h2>Engineering discipline. <em>AI systems thinking.</em></h2>
+        <p>My mechanical engineering coursework shaped how I approach problems. I now build practical AI systems with clear boundaries, validation and reliable delivery through Tafeem AI Labs.</p>
+        <Link className="compact-inline-link" href="/about">More about my experience <Icons.External /></Link>
+      </div>
+      <blockquote><div className="rating-stars" aria-label="Five stars"><Icons.Star /><Icons.Star /><Icons.Star /><Icons.Star /><Icons.Star /></div><p>“Excellent work done on time, nice communication.”</p><cite>Fiverr client · Research &amp; Business Support</cite><Link className="compact-inline-link" href="/about#testimonials">Client feedback <Icons.External /></Link></blockquote>
+    </section>
+    <ContactPanel />
+  </PortfolioShell>;
 }
 
 export function ProjectsPage() {
@@ -1484,6 +1507,13 @@ export function ProjectDetailPage({ slug }) {
   if (!project) return <PortfolioShell inner><PageHeading title="Project not found" description="Explore the other projects in my portfolio." back /></PortfolioShell>;
   return <PortfolioShell inner>
     <PageHeading title={project.title} description={project.description} back/>
+    <section className="section project-detail-proof" aria-label="Project evidence and links">
+      <div><strong>What this demonstrates</strong><p>{projectEvidence[project.title]?.result || project.solution}</p></div>
+      <div className="project-detail-actions">
+        {project.href && <a className="button secondary" href={project.href} target="_blank" rel="noreferrer">{project.linkLabel || "View source code"} <Icons.External /></a>}
+        <Link href="/#contact" className="button primary">Discuss similar work <Icons.External /></Link>
+      </div>
+    </section>
     {slug === "creator-retention-coach" ? <>
       {/* FLAGSHIP PRODUCT — CREATOR RETENTION COACH */}
       <section id="flagship-product" className="section flagship-section">
