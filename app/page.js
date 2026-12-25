@@ -1310,6 +1310,66 @@ function CapabilitiesConsole() {
 // MAIN PAGE COMPONENT
 // =========================================================
 
+const featuredNames = ["Creator Retention Coach", "AI Operations Agent", "CampaignCrew AI", "AI Video Factory"];
+const compactDescriptions = {
+  "Creator Retention Coach": "Live AI script analysis, retention risk diagnosis and actionable rewrites.",
+  "AI Operations Agent": "Tool-using workflows with typed state, approvals, retries and audit trails.",
+  "CampaignCrew AI": "Visual and copy agents collaborating on campaigns, with human approval.",
+  "AI Video Factory": "Automated educational videos with animation, narration, captions and output checks.",
+  "ReplyGuard AI": "Gemini-powered message analysis with three alternative replies.",
+  "Taf’s Pilot": "Autonomous video production with human checkpoints and media validation.",
+  "Verified Shopping Assistant": "Tool-using shopping agent with deterministic fee and offer verification.",
+  "Emotion Detection System": "CNN-based facial expression classification with OpenCV and a desktop interface."
+};
+
+function CompactProject({ project }) {
+  const [showEvidence, setShowEvidence] = useState(false);
+  const isCRC = project.title === "Creator Retention Coach";
+  const isVideo = project.title === "AI Video Factory";
+  const isEmotion = project.title === "Emotion Detection System";
+  return (
+    <article className="compact-project" id={isCRC ? "flagship-product" : undefined}>
+      <span className="compact-project-tag">{isCRC ? "LIVE PRODUCT" : project.tag}</span>
+      <h3>{project.title}</h3>
+      <p>{compactDescriptions[project.title] || project.description}</p>
+      <div className="compact-tech">
+        {project.tech.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}
+      </div>
+      <div className="compact-project-actions">
+        {project.href ? <a href={project.href} target="_blank" rel="noreferrer">{project.linkLabel || "Source code"} <Icons.External /></a> : <a href="#contact">Request walkthrough <Icons.External /></a>}
+      </div>
+      <details className="compact-project-details" onToggle={(event) => setShowEvidence(event.currentTarget.open)}>
+        <summary>Case study</summary>
+        <div className="compact-detail-body">
+          <p><strong>Challenge</strong> {project.challenge}</p>
+          <p><strong>Approach</strong> {project.approach}</p>
+          <p><strong>Result</strong> {project.solution}</p>
+          {project.flow && <p className="compact-flow"><strong>Workflow</strong> {project.flow.join(" → ")}</p>}
+          <p className="compact-flow"><strong>Stack</strong> {project.tech.join(" · ")}</p>
+          {showEvidence && isCRC && <CRCProductVisual />}
+          {showEvidence && isVideo && <div className="media-proof">
+            <figure><img src="/portfolio/four-stroke.jpg" alt="Actual four-stroke engine explainer still" width={360} height={640} loading="lazy"/><figcaption>Four-stroke engine</figcaption></figure>
+            <figure><img src="/portfolio/refrigeration.jpg" alt="Actual refrigeration explainer still" width={360} height={640} loading="lazy"/><figcaption>Refrigeration cycle</figcaption></figure>
+          </div>}
+          {showEvidence && isEmotion && <img className="compact-evidence-img" src="/emotion-detector-demo.png" alt="Emotion Detection application interface" width={996} height={788} loading="lazy"/>}
+        </div>
+      </details>
+    </article>
+  );
+}
+
+function TechnicalDisclosure() {
+  const [open, setOpen] = useState(false);
+  return <details id="quick-data" className="compact-disclosure" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>Explore technical demos and workflow architecture</summary>
+    {open && <div className="compact-disclosure-body">
+      <AutomationWorkflowVisual />
+      <CapabilitiesConsole />
+      <div className="training-demo"><HeroVisualizer /></div>
+    </div>}
+  </details>;
+}
+
 export default function Home() {
   return (
     <main>
@@ -1324,7 +1384,7 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#services">Services</a>
           <a href="#about">About</a>
-          <a href="#process">Process</a>
+          <a href="#skills">Skills</a>
         </div>
         <a className="nav-cta" href="#contact">
           <span>Work With Me</span>
@@ -1367,441 +1427,86 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUST STRIP WITH PILLAR ICONS */}
-      <div className="trust-strip">
-        <div>
-          <div className="trust-pillar-header">
-            <span className="trust-pillar-icon"><Icons.Data /></span>
-            <strong>DATA</strong>
-          </div>
-          <span>Analysis · Insights · Visualization</span>
+      <section id="work" className="section compact-section">
+        <div className="compact-section-heading">
+          <h2>Selected work</h2>
+          <a className="compact-inline-link" href="https://github.com/tafeemamair" target="_blank" rel="noreferrer">GitHub <Icons.External /></a>
         </div>
-        <div>
-          <div className="trust-pillar-header">
-            <span className="trust-pillar-icon"><Icons.ML /></span>
-            <strong>ML</strong>
-          </div>
-          <span>Prediction · Forecasting · Modeling</span>
+        <div className="compact-project-grid">
+          {featuredNames.map(name => projects.find(project => project.title === name)).filter(Boolean).map(project => <CompactProject key={project.title} project={project} />)}
         </div>
-        <div>
-          <div className="trust-pillar-header">
-            <span className="trust-pillar-icon"><Icons.AI /></span>
-            <strong>AGENTS</strong>
+        <details className="compact-disclosure">
+          <summary>More projects ({projects.length - featuredNames.length})</summary>
+          <div className="compact-project-grid compact-disclosure-body">
+            {projects.filter(project => !featuredNames.includes(project.title)).map(project => <CompactProject key={project.title} project={project} />)}
           </div>
-          <span>Reasoning · Tools · Guardrails</span>
-        </div>
-        <div>
-          <div className="trust-pillar-header">
-            <span className="trust-pillar-icon"><Icons.Automation /></span>
-            <strong>BUILD</strong>
-          </div>
-          <span>APIs · Workflows · Production</span>
-        </div>
-      </div>
+        </details>
+      </section>
 
-      {/* CLIENT ENGAGEMENT & SUPPORT */}
-      <section id="freelance-experience" className="section freelance-section">
-        <div>
-          <span className="section-kicker">
-            <span className="section-kicker-dot" />
-            CLIENT ENGAGEMENT
-          </span>
-          <h2>Available for practical AI work.</h2>
-          <p className="section-desc" style={{ marginTop: 20 }}>
-            Alongside building AI systems and data products, I remain available for focused client work across AI, automation, data analysis, and technical problem-solving.
-          </p>
-          <div style={{ marginTop: 32 }}>
-            <a className="button secondary" href="https://www.fiverr.com/tafeem_amair" target="_blank" rel="noreferrer">
-              <span>View Fiverr Profile</span>
-              <Icons.External />
-            </a>
-          </div>
-        </div>
-        <div className="freelance-stats">
-          <div className="stat-box">
-            <div className="stat-box-icon"><Icons.Star /></div>
-            <div className="stat-num">4.9/5</div>
-            <div className="rating-stars">
-              <Icons.Star />
-              <Icons.Star />
-              <Icons.Star />
-              <Icons.Star />
-              <Icons.Star />
-            </div>
-            <div className="stat-lbl">Fiverr rating across 10+ client reviews</div>
-          </div>
-          <div className="stat-box">
-            <div className="stat-box-icon"><Icons.Action /></div>
-            <div className="stat-num">13+</div>
-            <div className="stat-lbl" style={{ marginTop: 12 }}>Completed contracts and international orders</div>
-          </div>
+      <section id="services" className="section compact-section">
+        <div className="compact-section-heading"><h2>How I can help</h2></div>
+        <div className="compact-service-grid">
+          {services.map(service => { const Icon = service.icon; return (
+            <article key={service.title} className="compact-service">
+              <Icon /><div><h3>{service.title}</h3><p>{service.items.join(" · ")}</p></div>
+            </article>
+          ); })}
         </div>
       </section>
 
-      {/* FLAGSHIP PRODUCT — CREATOR RETENTION COACH */}
-      <section id="flagship-product" className="section flagship-section">
-        <div className="flagship-container">
-          <div className="flagship-content">
-            <div className="flagship-eyebrow">
-              <span className="flagship-live-dot" />
-              <span>FLAGSHIP PRODUCT</span>
-            </div>
-            <h2>Creator Retention Coach</h2>
-            <p className="flagship-subtitle">
-              AI script analysis for short-form video creators
-            </p>
-            <p className="flagship-desc">
-              A live AI product that evaluates scripts before filming, flags potential drop-off risks using five retention signals, and generates three alternative rewrites for creators. The adjacent chart is illustrative, not measured audience data.
-            </p>
-
-            {/* Product Workflow */}
-            <div className="flagship-workflow">
-              <div className="flagship-workflow-header">
-                <span className="flagship-workflow-label">PRODUCT WORKFLOW</span>
-                <span className="flagship-workflow-chain">Analyze → Diagnose → Improve → Re-analyze</span>
-              </div>
-              <div className="flagship-workflow-grid">
-                <div className="flagship-step">
-                  <div className="flagship-step-num">01</div>
-                  <div className="flagship-step-title">Analyze</div>
-                  <p>Receives a short-form video script.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">02</div>
-                  <div className="flagship-step-title">Diagnose</div>
-                  <p>Scores hook, pacing, emotion, value, and call to action.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">03</div>
-                  <div className="flagship-step-title">Improve</div>
-                  <p>Highlights potential drop-off risks and offers three rewrites.</p>
-                </div>
-                <div className="flagship-step">
-                  <div className="flagship-step-num">04</div>
-                  <div className="flagship-step-title">Re-analyze</div>
-                  <p>Lets creators refine the script before recording.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flagship-meta">
-              <div className="flagship-tech-pills">
-                <span className="flagship-tech-pill">Next.js</span>
-                <span className="flagship-tech-pill">React</span>
-                <span className="flagship-tech-pill">OpenAI</span>
-                <span className="flagship-tech-pill">Razorpay</span>
-                <span className="flagship-tech-pill">Script Analytics</span>
-              </div>
-              <div className="flagship-cta-wrap">
-                <a
-                  className="button primary flagship-cta"
-                  href="https://www.creatorretentioncoach.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>View Live Product</span>
-                  <Icons.External />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="flagship-visual-col">
-            <CRCProductVisual />
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTED WORK */}
-      <section id="work" className="section">
-        <div className="section-heading">
+      <section id="about" className="section compact-section">
+        <div className="compact-section-heading"><h2>About me</h2></div>
+        <div className="compact-about-grid">
           <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              SELECTED WORK
-            </span>
-            <h2>Systems I’ve actually built.</h2>
+            <p className="compact-about-copy">My mechanical engineering coursework shaped how I approach problems. I transitioned into data science, ML and AI, and now build practical systems with validation, clear boundaries and reliable delivery. I founded Tafeem AI Labs to bring these capabilities to businesses.</p>
+            <a className="compact-inline-link" href="/portfolio/Aisan_Tafeem_Amair_AI_Engineer_Resume.pdf" download>Download résumé ↓</a>
           </div>
-          <p className="section-desc">
-            A progression from machine learning and deterministic automation to tool-using agents and production-oriented intelligent systems.{" "}
-            <a href="https://github.com/tafeemamair" target="_blank" rel="noreferrer" style={{ textDecoration: "underline", color: "var(--accent)", display: "inline-flex", alignItems: "center", gap: 4 }}>
-              View GitHub <Icons.External />
-            </a>
-          </p>
+          <div id="freelance-experience" className="compact-proof">
+            <div><strong>4.9/5</strong><span>Fiverr rating across 10+ reviews</span></div>
+            <div><strong>13+</strong><span>Completed contracts and orders</span></div>
+            <a href="https://www.fiverr.com/tafeem_amair" target="_blank" rel="noreferrer" className="compact-inline-link">Fiverr profile <Icons.External /></a>
+          </div>
         </div>
-        <div className="projects-list">
-          {projects.map((project) => (
-            <CaseStudy project={project} key={project.title} />
-          ))}
-        </div>
+        <details id="testimonials" className="compact-disclosure">
+          <summary>Client feedback</summary>
+          <div className="compact-disclosure-body compact-reviews">
+            <blockquote>“Excellent work done on time, nice communication.” <cite>— Fiverr client, Research &amp; Business Support</cite></blockquote>
+            <blockquote>“Exceeded expectations — professionalism, quick responsiveness, went above and beyond.” <cite>— Fiverr client, Business Support Project</cite></blockquote>
+          </div>
+        </details>
       </section>
 
-      {/* SERVICES WITH STRUCTURED CARDS & WORKFLOW VISUAL */}
-      <section id="services" className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              SERVICES
-            </span>
-            <h2>Systems built around <em>the problem.</em></h2>
-          </div>
-          <p className="section-desc">
-            I focus on useful systems: explicit workflows, reliable tool use, deterministic validation, and clear delivery rather than complexity for its own sake.
-          </p>
-        </div>
-        
-        <div className="capabilities-matrix">
-          {services.map((service) => {
-            const ServiceIcon = service.icon;
-            return (
-              <article className="capability-card" key={service.number}>
-                <div>
-                  <div className="capability-card-top">
-                    <span className="capability-num">{service.number} // CAPABILITY</span>
-                    <div className="capability-icon-pill">
-                      <ServiceIcon />
-                    </div>
-                  </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
-                </div>
-                <div className="capability-tags">
-                  {service.items.map((item) => (
-                    <span className="tech-tag" key={item}>{item}</span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* AUTOMATION ARCHITECTURE BLUEPRINT */}
-        <AutomationWorkflowVisual />
-      </section>
-
-      {/* QUICK DATA & CAPABILITIES CONSOLE */}
-      <section id="quick-data" className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              TECHNICAL CAPABILITIES CONSOLE
-            </span>
-            <h2>Technical capabilities, in practice.</h2>
-          </div>
-          <p className="section-desc">
-            Explore representative code patterns across data, automation, and AI engineering.
-          </p>
-        </div>
-        <CapabilitiesConsole />
-        <div className="training-demo"><HeroVisualizer /></div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section id="testimonials" className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              TESTIMONIALS
-            </span>
-            <h2>Client feedback.</h2>
-          </div>
-          <p className="section-desc">Reviews received from international business support and data-related operations.</p>
-        </div>
-        <div className="testimonials-grid">
-          <div className="testimonial-card">
-            <div className="testimonial-top">
-              <span className="verified-tag">
-                <Icons.Verified />
-                <span>VERIFIED ORDER</span>
-              </span>
-              <div className="rating-stars">
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-              </div>
-            </div>
-            <blockquote>"Excellent work done on time, nice communication."</blockquote>
-            <cite>— Fiverr client, Research & Business Support</cite>
-          </div>
-          <div className="testimonial-card">
-            <div className="testimonial-top">
-              <span className="verified-tag">
-                <Icons.Verified />
-                <span>VERIFIED ORDER</span>
-              </span>
-              <div className="rating-stars">
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-                <Icons.Star />
-              </div>
-            </div>
-            <blockquote>"Exceeded expectations — professionalism, quick responsiveness, went above and beyond."</blockquote>
-            <cite>— Fiverr client, Business Support Project</cite>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT ME */}
-      <section id="about" className="section about-section">
-        <div className="about-copy">
-          <span className="section-kicker">
-            <span className="section-kicker-dot" />
-            ABOUT ME
-          </span>
-          <h2>Engineering discipline. <em>AI systems thinking.</em></h2>
-          <p>I'm Aisan Tafeem Amair, an AI & ML Engineer focused on AI agents, automation, and intelligent systems.</p>
-          <p>My background in Mechanical Engineering trained me to approach problems systematically — breaking complex problems down, understanding constraints, and working toward practical solutions. I later transitioned into Data Science, Machine Learning, and AI, combining that engineering discipline with modern data and AI technologies.</p>
-          <p>I founded Tafeem AI Labs to bring practical AI, automation, data solutions, and AI-assisted media production to businesses. My personal work focuses on useful, testable, and understandable systems.</p>
-        </div>
-        <div className="about-quote">
-          <Icons.Quote />
-          <p style={{ marginTop: 12 }}>“Understand the problem. Work with the data. Build the solution. Deliver something useful.”</p>
-          <strong>AISAN TAFEEM AMAIR</strong>
-        </div>
-      </section>
-
-      {/* TECHNICAL FOCUS / TOOLKIT WITH AUTHENTIC LOGOS */}
-      <section className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              TOOLKIT
-            </span>
-            <h2>Technologies & capabilities.</h2>
-          </div>
-          <p className="section-desc">Technologies and frameworks demonstrated across the current portfolio codebases — from ML foundations to agentic production systems.</p>
-        </div>
-        <div className="toolkit-grid">
-          {toolkitData.map((tool) => {
-            const LogoComponent = TechLogos[tool.logo] || Icons.Build;
-            return (
-              <div className="toolkit-card" key={tool.name}>
-                <div>
-                  <div className="toolkit-card-top">
-                    <div className="toolkit-icon-wrap">
-                      <LogoComponent />
-                    </div>
-                    <span className="toolkit-badge">{tool.category}</span>
-                  </div>
-                  <div className="toolkit-name">{tool.name}</div>
-                </div>
-                <p className="toolkit-desc">{tool.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CERTIFICATIONS */}
-      <section id="certifications" className="section certifications-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              PROFESSIONAL DEVELOPMENT
-            </span>
-            <h2>Learning by building.</h2>
-          </div>
-          <p className="section-desc">
-            Hands-on learning focused on practical AI systems, agent workflows, and production-oriented integration.
-          </p>
-        </div>
-        <article className="certification-card">
-          <div className="certification-emblem" aria-hidden="true">AI</div>
-          <div className="certification-content">
-            <span className="certification-type">CERTIFICATE OF PARTICIPATION</span>
-            <h3>Build with AI Bootcamp, Hyderabad</h3>
-            <p className="certification-issuer">Google for Developers</p>
-            <p className="certification-description">
-              Participated in hands-on practice covering AI agents, workflow architecture, and integration of generative AI into production-ready systems.
-            </p>
-            <div className="certification-meta">
-              <span>Issued 14 October 2026</span>
-              <span className="certification-status">Participation certificate</span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      {/* PROCESS */}
-      <section id="process" className="section">
-        <div className="section-heading">
-          <div>
-            <span className="section-kicker">
-              <span className="section-kicker-dot" />
-              METHODOLOGY
-            </span>
-            <h2>From problem to reliable system.</h2>
-          </div>
-          <p className="section-desc">A practical build path that keeps reasoning flexible while making validation, control, and delivery explicit.</p>
-        </div>
-        <div className="process-grid">
+      <section id="skills" className="section compact-section">
+        <div className="compact-section-heading"><h2>Technical skills</h2></div>
+        <div className="compact-skills">
           {[
-            ["01", "Understand", "Understand the problem, desired outcome, available data, and technical requirements.", Icons.Search],
-            ["02", "Analyze", "Examine the data, workflow, and constraints to identify the most practical approach.", Icons.Chart],
-            ["03", "Build", "Implement the right data, machine learning, AI agent, or automation architecture.", Icons.Build],
-            ["04", "Validate", "Test outputs, enforce deterministic rules, and handle failure paths before delivery.", Icons.Chart],
-            ["05", "Deliver", "Provide a usable system with clear boundaries, documentation, and practical next steps.", Icons.Deliver]
-          ].map(([n, title, text, StepIcon]) => (
-            <div className="process-item" key={n}>
-              <div>
-                <div className="process-item-header">
-                  <span className="process-step">{n} // PHASE</span>
-                  <div className="process-icon-wrap">
-                    <StepIcon />
-                  </div>
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </div>
-          ))}
+            ["AI & agents", "OpenAI Agents SDK · Google ADK · Gemini · Amazon Strands · Tool use"],
+            ["Engineering", "Python · FastAPI · Pydantic · SQL · Next.js · React"],
+            ["Data & ML", "Pandas · scikit-learn · TensorFlow · OpenCV · Tableau"],
+            ["Media automation", "FFmpeg · Remotion · Three.js"]
+          ].map(([label, skills]) => <div key={label}><strong>{label}</strong><span>{skills}</span></div>)}
         </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="section contact-section">
-        <div className="contact-inner">
-          <span className="section-kicker">
-            <span className="section-kicker-dot" />
-            CONTACT
-          </span>
-          <h2>Let’s build something useful.</h2>
-          <p className="section-desc" style={{ maxWidth: 500, margin: "0 auto 32px" }}>
-            For AI engineering roles, contract opportunities, or business projects, send me a brief description of what you need. I’m based in Hyderabad and available remotely.
-          </p>
-          <a className="contact-email" href="mailto:aisantafeem@gmail.com">
-            <Icons.Mail />
-            <span>aisantafeem@gmail.com</span>
-          </a>
-          <div className="socials">
-            <a href="https://github.com/tafeemamair" target="_blank" rel="noreferrer">
-              <Icons.GitHub />
-              <span>GitHub</span>
-              <Icons.External />
-            </a>
-            <a href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer">
-              <Icons.LinkedIn />
-              <span>LinkedIn</span>
-              <Icons.External />
-            </a>
+        <TechnicalDisclosure />
+        <details id="process" className="compact-disclosure">
+          <summary>Methodology, toolkit and professional development</summary>
+          <div className="compact-disclosure-body">
+            <p className="compact-about-copy"><strong>Process:</strong> Understand the problem → analyze data and constraints → build the system → validate outputs and failure paths → deliver with documentation.</p>
+            <div className="compact-tech">{toolkitData.map(tool => <span key={tool.name}>{tool.name}</span>)}</div>
+            <div id="certifications" className="compact-certification"><strong>Build with AI Bootcamp, Hyderabad</strong><p>Google for Developers · Participation certificate · 14 October 2026</p></div>
           </div>
-        </div>
+        </details>
       </section>
 
-      {/* FOOTER */}
-      <footer className="footer">
-        <span className="footer-logo">AISAN<span>.</span></span>
-        <p>© 2026 Aisan Tafeem Amair · AI & ML Engineering</p>
-      </footer>
+      <section id="contact" className="section compact-section compact-contact">
+        <h2>Let’s build something useful.</h2>
+        <p>Open to AI engineering roles, contract opportunities and business projects.</p>
+        <div className="compact-contact-links">
+          <a className="button primary" href="mailto:aisantafeem@gmail.com"><Icons.Mail /> Email me</a>
+          <a className="button secondary" href="https://github.com/tafeemamair" target="_blank" rel="noreferrer"><Icons.GitHub /> GitHub</a>
+          <a className="button secondary" href="https://www.linkedin.com/in/aisan-tafeem-amair-721400147/" target="_blank" rel="noreferrer"><Icons.LinkedIn /> LinkedIn</a>
+        </div>
+      </section>
+      <footer className="footer"><span className="footer-logo">AISAN<span>.</span></span><p>© 2026 Aisan Tafeem Amair · AI &amp; ML Engineering</p></footer>
     </main>
   );
 }
