@@ -500,14 +500,14 @@ const projects = [
     solution: "A client-facing product that highlights script-level retention risks and supplies alternative rewrites; predictions do not guarantee actual audience retention."
   },
   {
-    tag: "DETERMINISTIC AUTOMATION",
+    tag: "MULTIMODAL AI / LLMOPS",
     title: "AI Video Factory",
-    description: "A media automation pipeline that turns structured scripts and assets into captioned MP4s. The newer workflow includes Remotion and Three.js animation, narration, and output validation.",
-    tech: ["Python", "FFmpeg", "FFprobe", "Remotion", "Three.js"],
+    description: "An offline-first AI video production platform that turns structured briefs into narrated, captioned educational videos through semantic retrieval, persistent orchestration, multimodal evaluation and human release approval.",
+    tech: ["Python", "Hugging Face", "Remotion", "FFmpeg", "ONNX Runtime", "Faster-Whisper", "Kokoro", "RapidOCR", "BGE", "CLIP", "Three.js", "GitHub Actions"],
     href: null,
-    challenge: "Automated media generation still needs a reliable production layer for validation, asset handling, rendering, and output quality checks.",
-    approach: "Built a deterministic Python orchestration layer with structured script validation, content-key asset handling, subtitle generation, FFmpeg rendering, and FFprobe duration validation.",
-    solution: "A reproducible workflow tested through educational short-form videos, with explicit validation of media output and timing."
+    challenge: "AI-generated media needs more than a successful render. Plans must fit the target duration, visual assets must be appropriate, speech and captions must align, and failures must be recoverable without overwriting approved media.",
+    approach: "Built an eight-stage persistent Python workflow with a provider-independent planner, offline BGE retrieval, Kokoro narration, Whisper caption alignment, dynamic Remotion rendering and unified visual/audio QA. Artifact hashes, checkpoints, bounded retries, human approval gates and model/prompt lineage protect each production candidate.",
+    solution: "Completed an educational production pilot on a CPU-only 16 GB workstation: the corrected 31.8-second touchscreen explainer passed technical validation and received hash-bound owner release approval. The engineering release passed local regression tests and hosted Windows/Linux CI. Custom visual authoring and factual review remain human responsibilities."
   },
   {
     tag: "DEEP LEARNING / COMPUTER VISION",
@@ -1313,7 +1313,7 @@ function CapabilitiesConsole() {
 // =========================================================
 
 
-const featuredNames = ["Creator Retention Coach", "AI Operations Agent", "CampaignCrew AI", "AI Video Factory"];
+const featuredNames = ["AI Video Factory", "Creator Retention Coach", "AI Operations Agent", "CampaignCrew AI"];
 const slugByTitle = {
   "Creator Retention Coach": "creator-retention-coach",
   "AI Operations Agent": "ai-operations-agent",
@@ -1328,7 +1328,7 @@ const compactDescriptions = {
   "Creator Retention Coach": "Live AI script analysis, retention risk diagnosis and actionable rewrites.",
   "AI Operations Agent": "Tool-using workflows with typed state, approvals, retries and audit trails.",
   "CampaignCrew AI": "Visual and copy agents collaborating on campaigns, with human approval.",
-  "AI Video Factory": "Automated educational videos with animation, narration, captions and output checks.",
+  "AI Video Factory": "Offline-first multimodal video production with semantic retrieval, resumable workflows, AI quality checks and release approvals.",
   "ReplyGuard AI": "Gemini-powered message analysis with three alternative replies.",
   "Taf’s Pilot": "Autonomous video production with human checkpoints and media validation.",
   "Verified Shopping Assistant": "Tool-using shopping agent with deterministic fee and offer verification.",
@@ -1373,7 +1373,7 @@ const projectEvidence = {
   "Creator Retention Coach": { label: "LIVE AI PRODUCT", result: "Five-signal script diagnosis · Three rewrite options", steps: ["Script", "Risk analysis", "Rewrites"] },
   "AI Operations Agent": { label: "RELIABLE AGENT WORKFLOW", result: "Human approvals · Retries · Persistent audit events", steps: ["Request", "Plan + tools", "Approve", "Audit"] },
   "CampaignCrew AI": { label: "MULTI-AGENT SYSTEM", result: "Visual and copy collaboration · Approved-only export", steps: ["Brief", "Visual + copy", "Review", "Export"] },
-  "AI Video Factory": { label: "ACTUAL VIDEO OUTPUTS", result: "Structured scripts → captioned, validated MP4s", media: true },
+  "AI Video Factory": { label: "ACTUAL VIDEO OUTPUTS", result: "210 local regression checks · 3/3 hosted CI jobs passed", media: true },
   "ReplyGuard AI": { label: "WORKING MVP", result: "Tone and risk analysis · Three reply styles", steps: ["Message", "Risk analysis", "Replies"] },
   "Taf’s Pilot": { label: "AGENTIC MEDIA PRODUCTION", result: "Human checkpoints · Render inspection · Recovery", steps: ["Plan", "Produce", "Inspect", "Correct"] },
   "Verified Shopping Assistant": { label: "DETERMINISTIC VERIFICATION", result: "Verified mandatory fees · Policy-based ranking", steps: ["Search", "Verify", "Rank"] },
@@ -1604,6 +1604,26 @@ export function ProjectDetailPage({ slug }) {
         <div className="detail-explanation-grid">{[["Challenge",project.challenge],["Approach",project.approach],["Result",project.solution]].map(([label,body])=><article key={label}><h3>{label}</h3><p>{body}</p></article>)}</div>
       </section>
     </> : <section className="section route-content"><CaseStudy project={project} showTitle={false}/></section>}
+    {slug === "ai-video-factory" && <>
+      <section className="section route-content">
+        <h2>Production architecture</h2>
+        <div className="detail-explanation-grid">
+          <article><h3>01 · Plan and ground</h3><p>BGE-small semantic retrieval ranks local source and asset candidates. A provider-independent planner validates structured scenes, pacing and source traceability; the owner approves the plan before asset readiness checks.</p></article>
+          <article><h3>02 · Produce and align</h3><p>Offline Kokoro synthesis creates a measured narration manifest. Faster-Whisper provides word-level caption estimates, and job-specific Remotion inputs drive the vertical MP4 render without cross-job contamination.</p></article>
+          <article><h3>03 · Verify and release</h3><p>FFmpeg certifies technical media properties. RapidOCR, localized motion checks, dHash and advisory CLIP support visual review. Bounded revision recommendations and hash-bound owner approval govern release.</p></article>
+        </div>
+        <p>Persistent checkpoints, shared resource locks, artifact fingerprinting, targeted invalidation and structured event logs support recovery and repeatability across all eight stages.</p>
+      </section>
+      <section className="section route-content">
+        <h2>Measured engineering results</h2>
+        <div className="detail-explanation-grid">
+          <article><h3>210/210 local checks</h3><p>202 Python tests and eight Remotion checks passed on the merged release. Hosted Windows/Linux CI passed all three jobs: 199 Python tests passed with three documented skips, eight Remotion checks passed, and the security scan found no secrets.</p></article>
+          <article><h3>31.8s release-approved pilot</h3><p>The touchscreen explainer was corrected from 26.23s to 31.8s against a 30–40s target. Its normalized ASR WER was 3.7%; the owner reviewed the remaining pronunciation and visual QA flags before release.</p></article>
+          <article><h3>Offline inference &amp; LLMOps</h3><p>Pinned CPU models, environment health checks, model and prompt lineage, a golden evaluation harness and sample-aware drift reporting. No paid API expenditure was reported for the local production runs.</p></article>
+        </div>
+        <p>Results are from the December 2026 release and small local evaluation datasets, not a general accuracy guarantee. Model-dependent inference is evaluated locally, not in hosted CI. The source repository is private; commercial end-to-end acceptance remains pending. New diagrams and factual review may require human input.</p>
+      </section>
+    </>}
     <section className="section route-next"><Link className="button secondary" href="/projects">← All projects</Link><Link href="/#contact" className="button primary">Discuss a project <Icons.External /></Link></section>
   </PortfolioShell>;
 }
